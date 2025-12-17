@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildWave Solutions - Incident Tracking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: #f5f7fa;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cta-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f7fa;
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-tertiary:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .tech-stack {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+
+        .tech-stack-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-item {
+            background: #f5f7fa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #667eea;
+            font-weight: 500;
+            border: 1px solid #e0e0ff;
+        }
+
+        .footer {
+            background: #f5f7fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 BuildWave Solutions Ltd</h1>
+            <p>Cloud-Based Incident Tracking System</p>
+            <p class="header-subtitle">Real-time Incident Management</p>
+        </div>
+
+        <div class="content">
+            <p class="intro-text">
+                Welcome to the BuildWave Solutions incident tracking system. This cloud-based platform enables seamless collaboration between customers and support staff, with real-time synchronization across all components. All data is securely stored in Firebase Firestore with instant updates across all pages.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <div class="feature-title">Report Incidents</div>
+                    <div class="feature-description">Submit technical issues with detailed descriptions and severity levels. Receive instant confirmation with your incident ID.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍💼</div>
+                    <div class="feature-title">Manage Issues</div>
+                    <div class="feature-description">Our Staff Attend To This Issues From Our portal for tracking, updating status, and adding internal notes. Real-time updates visible to all Our team members.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Analytics Dashboard</div>
+                    <div class="feature-description">We Also Provide Management insights with live metrics, charts, and detailed breakdowns of incident status and severity.</div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-title">Get Started</div>
+                <div class="button-group">
+                    <a href="public.html" class="btn btn-primary">📝 Report an Incident</a>
+                    <!-- <a href="staff.html" class="btn btn-secondary">👨‍💼 Staff Portal</a>
+                    <a href="insights.html" class="btn btn-tertiary">📊 View Analytics</a> -->
+                </div>
+            </div>
+
+            <!-- <div class="tech-stack">
+                <div class="tech-stack-title">Technology Stack</div>
+                <div class="tech-items">
+                    <span class="tech-item">HTML5</span>
+                    <span class="tech-item">CSS3</span>
+                    <span class="tech-item">JavaScript (ES6+)</span>
+                    <span class="tech-item">Firebase Firestore</span>
+                    <span class="tech-item">Chart.js</span>
+                    <span class="tech-item">Real-time Sync</span>
+                    <span class="tech-item">Cloud Database</span>
+                </div>
+            </div> -->
+        </div>
+
+        <div class="footer">
+            <p>BuildWave Solutions Ltd © 2024 | Cloud-Based Incident Tracking System</p>
+            <p style="margin-top: 10px;">Demonstrating real-time cloud synchronization and modular web design</p>
+        </div>
+    </div>
+</body>
+</html>
